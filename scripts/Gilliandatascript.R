@@ -5,6 +5,7 @@ library(lubridate)
 library(lme4)
 library(lmerTest)
 library(emmeans)
+library(dplyr)
 
 ## Loading data sets 
 flowering <- read.csv("data/phenologydata_1973_2012.csv")
@@ -16,7 +17,7 @@ summary(climate)
 ## Calculating average flowering data for each species in each year.
 flowering_avg <- flowering |> 
   filter(YEAR >=1975, YEAR <=2012) |> 
-  group_by(YEAR, SPECIES, FLOWER_TIME) |> 
+  group_by(YEAR, SPECIES, FLOWER_TIME, # Flowers) |> 
   summarise(
     flowering_DOY = mean(DOY, na.rm = TRUE),
     n_plants = sum(!is.na(DOY)),
@@ -47,6 +48,29 @@ analysis_data <- flowering_avg |>
 View(analysis_data)
 
 ## Data set now working with is called "analysis_data"
+
+## Checking flowering groups 
+table(analysis_data$FLOWER_TIME)
+
+##Check missing data
+colSums(is.na(analysis_data))
+
+## Plotting flowering dates overtime
+library(ggplot2)
+ggplot(analysis_data,
+       aes(x = YEAR, y = flowering_DOY, colour = FLOWER_TIME)) +
+    geom_point(alpha = 0.4) +
+    geom_smooth(method = "lm", se = TRUE)+
+    facet_wrap(~ SPECIES)+
+    labs(
+      x = "Year",
+      y = "Mean flowering day of year",
+      colour = "Flowering group"
+    )+
+    theme_bw()
+
+## Old don't use
+
 
 
 
