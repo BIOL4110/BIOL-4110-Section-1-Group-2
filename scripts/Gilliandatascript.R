@@ -45,3 +45,8 @@ analysis_data <- flowering_avg |>
   left_join(climate_study, by = c("YEAR" = "year"))
 
 View(analysis_data)
+
+## Data set now working with is called "analysis_data"
+
+
+
