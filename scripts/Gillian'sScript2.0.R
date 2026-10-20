@@ -31,13 +31,13 @@ climate_RMBL <- climate |>
 
 View(climate_RMBL)
 
-## Filtering for chosen study frame (1975-2012)
+## Filtering for chosen study frame (1975-2012).
 climate_study <- climate_RMBL |> 
   filter(year>=1975, year<=2012)
 
 View(climate_study)
 
-## Combining data sets
+## Combining data sets.
 summary(climate_study)
 summary(flowering_avg)
 
@@ -46,7 +46,7 @@ analysis_data <- flowering_avg |>
 
 View(analysis_data)
 
-## Data set now working with is called "analysis_data"
+## Data set now working with is called "analysis_data".
 
 ## Checking flowering groups.
 table(analysis_data$FLOWER_TIME)
