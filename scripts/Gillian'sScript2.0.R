@@ -4,6 +4,7 @@ library(lme4)
 library(lmerTest)
 library(emmeans)
 library(dplyr)
+library(ggplot2)
 
 ## Loading data sets 
 flowering <- read.csv("data/phenologydata_1973_2012.csv")
@@ -67,5 +68,8 @@ ggplot(analysis_data,
     colour = "Flowering group"
   )+
   theme_bw()
+
+
+
 
 
