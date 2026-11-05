@@ -85,15 +85,4 @@ model_hypotheses <- lmer(
   data = analysis_data
 )
 
-# Test power for the fixed effect of scaled_snowmelt across varying numbers of species in dataset
-snowmelt_power_curve <- powerCurve(
-  model_hypotheses, 
-  test = fixed("scaled_snowmelt"), 
-  along = "SPECIES"
-)
 
-# View the results summary
-print(snowmelt_power_curve)
-
-# Plot the power curve to visualize the threshold
-plot(snowmelt_power_curve)
