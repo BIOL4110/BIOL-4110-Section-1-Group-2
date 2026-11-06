@@ -6,9 +6,11 @@ library(emmeans)
 library(dplyr)
 library(ggplot2)
 
-## Loading data sets - **to do change flowering name
-flowering <- read.csv("data/pheno_plant_data.csv")
+## Was able to subset from actual data so that is now reflected in code
+flowering <- read.csv("data/Phen_plant_data.csv")
 climate <- read.csv("data/climatedataRMBL_1975_2022.csv")
+
+head(flowering)
 
 ## Sub setting for our chosen species and adding flower time to its corresponding species 
 early_species <- c(
@@ -23,7 +25,7 @@ late_species <- c(
   "Artemisia tridentata", "Campanula rotundifolia", "Solidago multiradiata", "Anticlea elegans"
 )
 
-flowering <- flowering |>
+flowering2 <- flowering |>
   filter(SPECIES %in% c(early_species, late_species)) |>
   mutate(
     FLOWER_TIME = case_when(
@@ -33,12 +35,18 @@ flowering <- flowering |>
   )
 
 ## Calculating average flowering data for each species in each year and filtering for just 1 flower (First Flower).
-flowering_avg <- flowering |>
+flowering_avg <- flowering2 |>
   filter(
     YEAR >= 1975,
     YEAR <= 2012,
     `X..FLOWERS` == 1,
-    !stringr::str_detect(PLOT, "GH")
+    !stringr::str_detect(PLOT, "GH"), SPECIES %in% c(early_species, late_species)
+  ) |>
+  mutate(
+    FLOWER_TIME = case_when(
+      SPECIES %in% early_species ~ "early",
+      SPECIES %in% late_species ~ "late"
+    )
   ) |>
   group_by(YEAR, SPECIES, FLOWER_TIME, PLOT) |>
   summarise(
@@ -48,8 +56,6 @@ flowering_avg <- flowering |>
   )
 
 View(flowering_avg)
-
-## Issue now when including plot averages per year becomes difficult b/c of plot... now what?
 
 ## Subsetting climate data to relevant columns for study.
 climate_RMBL <- climate |> 
