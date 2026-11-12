@@ -6,18 +6,49 @@ library(emmeans)
 library(dplyr)
 library(ggplot2)
 
-## Loading data sets 
-flowering <- read.csv("data/pheno_plant_data.csv")
+## Was able to subset from actual data so that is now reflected in code
+flowering <- read.csv("data/Phen_plant_data.csv")
 climate <- read.csv("data/climatedataRMBL_1975_2022.csv")
 
+head(flowering)
+
+## Sub setting for our chosen species and adding flower time to its corresponding species 
+early_species <- c(
+  "Claytonia lanceolata", "Erythronium grandiflorum", "Delphinium nuttallianum", 
+  "Mertensia fusiformis", "Hydrophyllum fendleri", "Mahonia repens", 
+  "Ranunculus inamoenus", "Salix monticola", "Fragaria virginiana", "Noccaea montana"
+)
+
+late_species <- c(
+  "Castilleja linariifolia", "Chamerion angustifolium", "Gentianopsis thermalis", 
+  "Aconitum columbianum", "Heterotheca villosa", "Ipomopsis aggregata", 
+  "Artemisia tridentata", "Campanula rotundifolia", "Solidago multiradiata", "Anticlea elegans"
+)
+
+flowering2 <- flowering |>
+  filter(SPECIES %in% c(early_species, late_species)) |>
+  mutate(
+    FLOWER_TIME = case_when(
+      SPECIES %in% early_species ~ "early",
+      SPECIES %in% late_species ~ "late"
+    )
+  )
+
 ## Calculating average flowering data for each species in each year and filtering for just 1 flower (First Flower).
-flowering_avg <- flowering |>
+flowering_avg <- flowering2 |>
   filter(
     YEAR >= 1975,
     YEAR <= 2012,
-    `X..FLOWERS` == 1
+    `X..FLOWERS` == 1,
+    !stringr::str_detect(PLOT, "GH"), SPECIES %in% c(early_species, late_species)
   ) |>
-  group_by(YEAR, SPECIES, FLOWER_TIME) |>
+  mutate(
+    FLOWER_TIME = case_when(
+      SPECIES %in% early_species ~ "early",
+      SPECIES %in% late_species ~ "late"
+    )
+  ) |>
+  group_by(YEAR, SPECIES, FLOWER_TIME, PLOT) |>
   summarise(
     flowering_DOY = mean(DOY, na.rm = TRUE),
     n_plants = sum(!is.na(DOY)),
@@ -71,11 +102,6 @@ ggplot(analysis_data,
 
 ## Comparing species flow date in each year with the same species flowering date in 1975
 
-<<<<<<< HEAD
-
-
-
-=======
 library(tidyverse)
 
 species_change <- analysis_data |> 
@@ -165,4 +191,5 @@ sample_size <- analysis_data %>%
   )
 
 print(sample_size)
->>>>>>> 634d30d34a84e5b5fbbc1d35091aa12e3368d9f0
+
+head(analysis_data)
