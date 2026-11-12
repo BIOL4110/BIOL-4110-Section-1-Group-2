@@ -13,14 +13,13 @@ head(flowering)
 
 ## Sub setting for our chosen species and adding flower time to its corresponding species 
 early_species <- c(
-  "Claytonia lanceolata", "Erythronium grandiflorum", "Delphinium nuttallianum", 
+  "Claytonia lanceolata", "Erythronium grandiflorum", "Delphinium nuttallianum",
   "Mertensia fusiformis", "Hydrophyllum fendleri", "Mahonia repens", 
   "Ranunculus inamoenus", "Salix monticola", "Fragaria virginiana", "Noccaea montana"
 )
 
 late_species <- c(
-  "Castilleja linariifolia", "Chamerion angustifolium", "Gentianopsis thermalis", 
-  "Aconitum columbianum", "Heterotheca villosa", "Ipomopsis aggregata", 
+  "Castilleja linariifolia", "Chamerion angustifolium", "Gentianopsis thermalis", "Aconitum columbianum", "Heterotheca villosa", "Ipomopsis aggregata", 
   "Artemisia tridentata", "Campanula rotundifolia", "Solidago multiradiata", "Anticlea elegans"
 )
 
