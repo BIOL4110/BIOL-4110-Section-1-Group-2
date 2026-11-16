@@ -88,12 +88,11 @@ analysis_data <- analysis_data |>
          scaled_summer_temp = scale(summer.mean.temp.C.cb),
          scaled_summer_precip = scale(summer.precip.mm.cb)
   )|>
-  tidyr::drop_na(flowering_DOY, scaled_snowmelt, scaled_spring_temp, 
-                 scaled_summer_temp, scaled_summer_precip, SPECIES, PLOT)
+  tidyr::drop_na(flowering_DOY, scaled_snowmelt, scaled_spring_temp, scaled_summer_temp, scaled_summer_precip, SPECIES, PLOT)
 
 ## Disclaimer: Year cannot be directly compared to other fixed variables as it has not been scaled
 
-## Testing overall climate drivers across the whole area together (not seperating)
+## Testing overall climate drivers across all species together (not separating)
 model_allspecies <- lmer(
   flowering_DOY ~ scaled_snowmelt + 
     scaled_spring_temp + 
@@ -108,7 +107,6 @@ model_allspecies <- lmer(
 summary(model_allspecies)
 
 ## Running models for which climate predictors drive each group of species "early" vs. "late"
-
 early_data <- analysis_data |> filter(FLOWER_TIME == "early")
 late_data <- analysis_data |> filter(FLOWER_TIME == "late")
 
@@ -135,7 +133,6 @@ summary(model_early)
 summary(model_late)
 
 ## Testing for formal interaction
-
 model_interaction <- lmer(
   flowering_DOY ~ scaled_snowmelt * FLOWER_TIME + 
     scaled_spring_temp * FLOWER_TIME + 
