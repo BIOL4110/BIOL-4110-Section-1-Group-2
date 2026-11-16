@@ -146,5 +146,3 @@ model_interaction <- lmer(
     (1 | PLOT),
   data = analysis_data,
 )
-
-summary(model_interaction)
