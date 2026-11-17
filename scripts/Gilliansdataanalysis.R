@@ -139,3 +139,9 @@ model_interaction <- lmer(
 
 ## View summary for formal interactions.
 summary(model_interaction)
+
+
+## "mumin" package for evaluating suppor tis model ratained 
+# model comparison 
+# munin to identify top 
+# p-values support mumin 
