@@ -64,8 +64,7 @@ View(climate_study)
 summary(climate_study)
 summary(flowering_avg)
 
-analysis_data <- flowering_avg |> 
-  left_join(climate_study, by = c("YEAR" = "year"))
+analysis_data <- left_join(flowering_avg, climate_study, by = c("YEAR" = "year"))
 
 View(analysis_data)
 
