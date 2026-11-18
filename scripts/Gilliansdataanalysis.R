@@ -147,7 +147,7 @@ model_interaction <- lmer(
 summary(model_interaction)
 
 
-### MuMIn for all species 
+### MuMIns
 
 ## Set NA handling to get rid of missing data.
 options(na.action = "na.fail")
