@@ -278,3 +278,11 @@ avg_late <- model.avg(
 ## Viewing the results and calculating the relative variable importance.
 summary(avg_late)
 sw(avg_late)
+
+## Checking to make sure summer temp was included as it was never retained in any model.
+formula(ML_late)
+
+### Extracting 95% confidence intervals
+confint(avg_early)
+confint(avg_late)
+confint(avg_allspecies)
