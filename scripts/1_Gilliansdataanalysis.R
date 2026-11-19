@@ -154,47 +154,6 @@ summary(model_interaction)
 ## Set NA handling to get rid of missing data.
 options(na.action = "na.fail")
 
-## Create a maximum likelihood MuMIn.
-ML_allspecies <- lmer(
-  flowering_DOY ~ scaled_snowmelt + 
-    scaled_spring_temp + 
-    scaled_summer_temp + 
-    scaled_summer_precip + 
-    YEAR +
-    (1|SPECIES) +
-    (1|PLOT),
-  data = analysis_data,
-  REML = FALSE
-)
-
-## Run MuMIn model selection to compare all combinations of climactic predictors. 
-selection_allspecies <- dredge(
-  ML_allspecies,
-  rank = "AICc",
-  fixed = "YEAR"
-  )
-
-## View model selection results.
-selection_allspecies
-
-## Identifying best supported models. 
-
-## Selecting models within 2 AICc units. 
-top_allspecies <- get.models(
-  selection_allspecies,
-  subset = delta < 2
-  )
-
-## Averaging the selected models.
-avg_allspecies <- model.avg(
-  top_allspecies,
-  revised.var = TRUE
-)
-
-## Viewing the results and calculating the relative variable importance.
-summary(avg_allspecies)
-sw(avg_allspecies)
-
 ### Preforming MuMIns for early vs. late flowering species 
 
 ## Maximum likelihood early.
@@ -288,3 +247,5 @@ formula(ML_late)
 confint(avg_early)
 confint(avg_late)
 confint(avg_allspecies)
+
+##vis reg
