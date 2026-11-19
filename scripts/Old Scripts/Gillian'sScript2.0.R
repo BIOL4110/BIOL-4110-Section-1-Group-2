@@ -165,7 +165,7 @@ ggplot(annual_change,
     legend.position = "right"
   )
 
-## Data table summerizing sample size for dataset 
+## Data table summarizing sample size for dataset 
 
 library(dplyr)
 

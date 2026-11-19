@@ -1,3 +1,5 @@
+### Cleaning data, running MuMIn analysis to select models, and running models
+
 install.packages("MuMIn")
 library(tidyverse)
 library(lme4)
@@ -165,7 +167,7 @@ ML_allspecies <- lmer(
   REML = FALSE
 )
 
-## Run MuMIn model selection to compare all combinations of cclimactic predictors. 
+## Run MuMIn model selection to compare all combinations of climactic predictors. 
 selection_allspecies <- dredge(
   ML_allspecies,
   rank = "AICc",
@@ -251,7 +253,7 @@ ML_late <- lmer(
   REML = FALSE
 )
 
-## Run MuMIn model selection to compare all combinations of cclimactic predictors. 
+## Run MuMIn model selection to compare all combinations of climactic predictors. 
 selection_late <- dredge(
   ML_late,
   rank = "AICc",
