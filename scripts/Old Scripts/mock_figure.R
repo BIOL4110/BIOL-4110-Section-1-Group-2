@@ -1,3 +1,6 @@
+### Mock figure for proposal presentation
+
+
 install.packages(c("ggplot2", "patchwork", "dplyr"))
 
 library(ggplot2)

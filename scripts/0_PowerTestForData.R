@@ -1,3 +1,7 @@
+### Conducting power test 
+## do not run - extremely long run time
+
+
 install.packages("pwr")
 
 library(tidyverse)
