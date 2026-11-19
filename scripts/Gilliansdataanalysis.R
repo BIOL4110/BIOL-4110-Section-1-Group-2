@@ -251,7 +251,7 @@ ML_late <- lmer(
   REML = FALSE
 )
 
-## Run MuMIn model selection to compare all combinations of cclimactic predictors. 
+## Run MuMIn model selection to compare all combinations of climactic predictors. 
 selection_late <- dredge(
   ML_late,
   rank = "AICc",
