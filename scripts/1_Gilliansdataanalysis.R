@@ -1,10 +1,12 @@
 ### Cleaning data, running MuMIn analysis to select models, and running models
 
 install.packages("MuMIn")
+install.packages("visreg")
 library(tidyverse)
 library(lme4)
 library(lmerTest)
 library(MuMIn)
+library(visreg)
 
 ## Loading each data set into R.
 flowering <- read.csv("data/Phen_plant_data.csv")
@@ -74,16 +76,20 @@ View(analysis_data)
 
 ## Data set now working with is called "analysis_data".
 
+## Centering year to remove colinearity without changing the slopes. This keeps slopes when analyzing in days/year
+analysis_data <- analysis_data |> 
+  mutate(YEAR_centered = YEAR - 1975)
+
 ### Statistical Analysis
 ## Scaling predictors and getting rid of NAs.
 analysis_data <- analysis_data |>
   mutate(SPECIES = as.factor(SPECIES),
          PLOT = as.factor(PLOT),
          FLOWER_GROUP = as.factor(FLOWER_GROUP),
-         scaled_snowmelt = scale(snowmelt.doy),
-         scaled_spring_temp = scale(spring.mean.temp.C.cb),
-         scaled_summer_temp = scale(summer.mean.temp.C.cb),
-         scaled_summer_precip = scale(summer.precip.mm.cb)
+         scaled_snowmelt = as.numeric(scale(snowmelt.doy)),
+         scaled_spring_temp = as.numeric(scale(spring.mean.temp.C.cb)),
+         scaled_summer_temp = as.numeric(scale(summer.mean.temp.C.cb)),
+         scaled_summer_precip = as.numeric(scale(summer.precip.mm.cb))
   )|>
   tidyr::drop_na(flowering_DOY, scaled_snowmelt, scaled_spring_temp, scaled_summer_temp, scaled_summer_precip, SPECIES, PLOT)
 
@@ -95,7 +101,7 @@ model_allspecies <- lmer(
     scaled_spring_temp + 
     scaled_summer_temp + 
     scaled_summer_precip + 
-    YEAR +
+    YEAR_centered +
     (1 | SPECIES) + 
     (1 | PLOT),
   data = analysis_data,
@@ -112,7 +118,7 @@ model_early <- lmer(
     scaled_spring_temp + 
     scaled_summer_temp + 
     scaled_summer_precip + 
-    YEAR +
+    YEAR_centered +
     (1 | SPECIES) + 
     (1 | PLOT),
   data = early_data
@@ -123,7 +129,7 @@ model_late <- lmer(
     scaled_spring_temp + 
     scaled_summer_temp + 
     scaled_summer_precip + 
-    YEAR +
+    YEAR_centered +
     (1 | SPECIES) + 
     (1 | PLOT),
   data = late_data
@@ -139,7 +145,7 @@ model_interaction <- lmer(
     scaled_spring_temp * FLOWER_GROUP + 
     scaled_summer_temp * FLOWER_GROUP + 
     scaled_summer_precip * FLOWER_GROUP + 
-    YEAR * FLOWER_GROUP +
+    YEAR_centered * FLOWER_GROUP +
     (1 | SPECIES) + 
     (1 | PLOT),
   data = analysis_data,
@@ -147,7 +153,6 @@ model_interaction <- lmer(
 
 ## View summary for formal interactions.
 summary(model_interaction)
-
 
 ### MuMIns
 
@@ -162,7 +167,7 @@ ML_early <- lmer(
     scaled_spring_temp + 
     scaled_summer_temp + 
     scaled_summer_precip + 
-    YEAR +
+    YEAR_centered +
     (1|SPECIES) +
     (1|PLOT),
   data = early_data,
@@ -173,7 +178,7 @@ ML_early <- lmer(
 selection_early <- dredge(
   ML_early,
   rank = "AICc",
-  fixed = "YEAR"
+  fixed = "YEAR_centered"
 )
 
 ## View model selection results.
@@ -205,7 +210,7 @@ ML_late <- lmer(
     scaled_spring_temp + 
     scaled_summer_temp + 
     scaled_summer_precip + 
-    YEAR +
+    YEAR_centered +
     (1|SPECIES) +
     (1|PLOT),
   data = late_data,
@@ -216,7 +221,7 @@ ML_late <- lmer(
 selection_late <- dredge(
   ML_late,
   rank = "AICc",
-  fixed = "YEAR"
+  fixed = "YEAR_centered"
 )
 
 ## View model selection results.
@@ -246,6 +251,7 @@ formula(ML_late)
 ### Extracting 95% confidence intervals
 confint(avg_early)
 confint(avg_late)
-confint(avg_allspecies)
 
-##vis reg
+### Creating Figures to represent results using visreg 
+
+
