@@ -254,4 +254,112 @@ confint(avg_late)
 
 ### Creating Figures to represent results using visreg 
 
+## Figure 1: Snowmelt vs DOFF with scaled values 
+F1 <- visreg(
+  model_interaction,
+  "scaled_snowmelt",
+  by = "FLOWER_GROUP",
+  overlay = TRUE,
+  partial = FALSE,
+  rug = FALSE,
+  gg = TRUE
+)+
+  labs(
+    x = "Snowmelt day of year (Scaled)",
+    y = "Day of first flowering (day of year)",
+    color = "Flowering Group",
+    fill = "Flowering Group"
+  )+
+  scale_color_manual(values = c("blue", "red"),
+    labels = c("Early", "Late"))+
+  scale_fill_manual(values = scales::alpha(c("blue", "red"), 0.3),
+    labels = c("Early", "Late"))+
+  theme_classic()
 
+## Figure 1 alternative: Snowmelt vs. DOFF with original values 
+
+## Model with non scaled values for graphing purposes 
+model_interaction_unscaled <- lmer(
+  flowering_DOY ~ snowmelt.doy * FLOWER_GROUP + 
+    spring.mean.temp.C.cb * FLOWER_GROUP + 
+    summer.mean.temp.C.cb * FLOWER_GROUP + 
+    summer.precip.mm.cb * FLOWER_GROUP + 
+    YEAR_centered * FLOWER_GROUP +
+    (1 | SPECIES) + 
+    (1 | PLOT),
+  data = analysis_data
+)
+
+F1.a <- visreg(
+  model_interaction_unscaled,
+  "snowmelt.doy",
+  by = "FLOWER_GROUP",
+  overlay = TRUE,
+  partial = FALSE,
+  rug = FALSE,
+  gg = TRUE
+) +
+  labs(
+    x = "Snowmelt date (day of year)",
+    y = "Day of first flowering (day of year)",
+    color = "Flowering Group",
+    fill = "Flowering Group"
+  ) +scale_color_manual(values = c("blue", "red"),
+                        labels = c("Early", "Late"))+
+  scale_fill_manual(values = scales::alpha(c("blue", "red"), 0.3),
+                    labels = c("Early", "Late"))+
+  theme_classic()
+
+## Figure 2: Spring mean temperature vs. DOFF unscaled (I think I like unscaled better)
+F2.a <- visreg(
+  model_interaction_unscaled,
+  "spring.mean.temp.C.cb",
+  by = "FLOWER_GROUP",
+  overlay = TRUE,
+  partial = FALSE,
+  rug = FALSE,
+  gg = TRUE
+) +
+  labs(
+    x = "Spring mean temperature (°C)",
+    y = "Day of first flowering (day of year)",
+    color = "Flowering Group",
+    fill = "Flowering Group"
+  ) + scale_color_manual(values = c("blue", "red"),
+                         labels = c("Early", "Late"))+
+  scale_fill_manual(values = scales::alpha(c("blue", "red"), 0.3),
+                    labels = c("Early", "Late")) +
+  theme_classic()
+
+## Figure 3: Year vs. DOFF (1975-2012)
+F3.a <- visreg(
+  model_interaction_unscaled,
+  "YEAR_centered",
+  by = "FLOWER_GROUP",
+  overlay = TRUE,
+  partial = FALSE,
+  rug = FALSE,
+  xtrans = function(x) x + 1975, ## getting it to show the actual years we want
+  gg = TRUE
+) +
+  labs(
+    x = "Year",
+    y = "First Flowering Date (Day of Year)",
+    color = "Flowering Group",
+    fill = "Flowering Group"
+  ) + scale_color_manual(values = c("blue", "red"),
+                         labels = c("Early", "Late"))+
+  scale_fill_manual(values = scales::alpha(c("blue", "red"), 0.3),
+                    labels = c("Early", "Late")) +
+  theme_classic()
+
+F3.a <- F3.a +
+  scale_x_continuous(
+    breaks = c(5, 15, 25, 35),
+    labels = c("1980", "1990", "2000", "2010")
+  )
+
+### Viewing the graphs 
+F1.a
+F2.a
+F3.a
