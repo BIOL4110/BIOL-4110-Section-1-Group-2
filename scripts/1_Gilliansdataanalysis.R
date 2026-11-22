@@ -363,3 +363,14 @@ F3.a <- F3.a +
 F1.a
 F2.a
 F3.a
+
+# Overall summary of analysis_data
+analysis_data |>
+  summarise(
+    n_observations = n(),
+    n_species = n_distinct(SPECIES),
+    n_years = n_distinct(YEAR),
+    min_year = min(YEAR, na.rm = TRUE),
+    max_year = max(YEAR, na.rm = TRUE),
+    total_plants = sum(n_plants, na.rm = TRUE)
+  )
