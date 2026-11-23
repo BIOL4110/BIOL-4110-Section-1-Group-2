@@ -190,14 +190,11 @@ top_early <- get.models(
 )
 
 ## Averaging the selected models.
-avg_early <- model.avg(
-  top_early,
-  revised.var = TRUE
-)
+best_early <- first(top_early)
 
 ## Viewing the results and calculating the relative variable importance.
-summary(avg_early)
-sw(avg_early)
+summary(best_early)
+sw(selection_early)
 
 ### MuMIn for Late 
 
@@ -369,5 +366,5 @@ analysis_data |>
     n_years = n_distinct(YEAR),
     min_year = min(YEAR, na.rm = TRUE),
     max_year = max(YEAR, na.rm = TRUE),
-    total_plants = sum(n_plants, na.rm = TRUE)
+    total_plants = sum(n_censuses, na.rm = TRUE)
   )
