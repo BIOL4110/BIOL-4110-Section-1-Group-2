@@ -93,7 +93,7 @@ analysis_data <- analysis_data |>
   )|>
   tidyr::drop_na(flowering_DOY, scaled_snowmelt, scaled_spring_temp, scaled_summer_temp, scaled_summer_precip, SPECIES, PLOT)
 
-## Disclaimer: Year cannot directly compare year to other fixed variables in analysis as it has not been scaled.
+######## Disclaimer: Year cannot directly compare year to other fixed variables in analysis as it has not been scaled.
 
 ## Testing overall climate drivers across all species together (not separating).
 model_allspecies <- lmer(
