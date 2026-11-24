@@ -101,7 +101,8 @@ model_allspecies <- lmer(
     YEAR_centered +
     (1 | SPECIES) + 
     (1 | PLOT),
-  data = analysis_data
+  data = analysis_data,
+  REML = FALSE
 )
 
 summary(model_allspecies)
@@ -118,7 +119,8 @@ model_early <- lmer(
     YEAR_centered +
     (1 | SPECIES) + 
     (1 | PLOT),
-  data = early_data
+  data = early_data,
+  REML = FALSE
 )
 
 model_late <- lmer(
@@ -129,7 +131,8 @@ model_late <- lmer(
     YEAR_centered +
     (1 | SPECIES) + 
     (1 | PLOT),
-  data = late_data
+  data = late_data,
+  REML = FALSE
 )
 
 # View summaries for each group.
@@ -145,7 +148,8 @@ model_interaction <- lmer(
     YEAR_centered * FLOWER_GROUP +
     (1 | SPECIES) + 
     (1 | PLOT),
-  data = analysis_data
+  data = analysis_data,
+  REML = FALSE
 )
 
 ## View summary for formal interactions.
@@ -338,9 +342,9 @@ F3.a <- visreg(
 ) +
   labs(
     x = "Year",
-    y = "First Flowering Date (Day of Year)",
-    color = "Flowering Group",
-    fill = "Flowering Group"
+    y = "First flowering date (day of year)",
+    color = "Flowering group",
+    fill = "Flowering group"
   ) + scale_color_manual(values = c("blue", "red"),
                          labels = c("Early", "Late"))+
   scale_fill_manual(values = scales::alpha(c("blue", "red"), 0.3),
