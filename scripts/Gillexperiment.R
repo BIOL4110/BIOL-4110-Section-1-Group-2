@@ -247,7 +247,7 @@ sw(avg_late)
 formula(ML_late)
 
 ### Extracting 95% confidence intervals
-confint(avg_early)
+confint(best_early)
 confint(avg_late)
 
 ### Creating Figures to represent results using visreg 
@@ -285,7 +285,8 @@ model_interaction_unscaled <- lmer(
     YEAR_centered * FLOWER_GROUP +
     (1 | SPECIES) + 
     (1 | PLOT),
-  data = analysis_data
+  data = analysis_data, 
+  
 )
 
 F1.a <- visreg(
@@ -372,3 +373,4 @@ analysis_data |>
     max_year = max(YEAR, na.rm = TRUE),
     total_plants = sum(n_censuses, na.rm = TRUE)
   )
+
