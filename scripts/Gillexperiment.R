@@ -248,7 +248,7 @@ confint(avg_late)
 
 ### Creating Figures to represent results using visreg 
 
-## Creating unscaled LMMs for the purpose of the axis
+## Creating unscaled LMMs for the purpose of the figure axis
 model_early_unscaled <- lmer(
   flowering_DOY ~ snowmelt.doy + 
     spring.mean.temp.C.cb + 
