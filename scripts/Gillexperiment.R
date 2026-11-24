@@ -101,8 +101,7 @@ model_allspecies <- lmer(
     YEAR_centered +
     (1 | SPECIES) + 
     (1 | PLOT),
-  data = analysis_data,
-  REML = FALSE
+  data = analysis_data
 )
 
 summary(model_allspecies)
@@ -119,8 +118,7 @@ model_early <- lmer(
     YEAR_centered +
     (1 | SPECIES) + 
     (1 | PLOT),
-  data = early_data,
-  REML = FALSE
+  data = early_data
 )
 
 model_late <- lmer(
@@ -131,8 +129,7 @@ model_late <- lmer(
     YEAR_centered +
     (1 | SPECIES) + 
     (1 | PLOT),
-  data = late_data,
-  REML = FALSE
+  data = late_data
 )
 
 # View summaries for each group.
@@ -148,8 +145,7 @@ model_interaction <- lmer(
     YEAR_centered * FLOWER_GROUP +
     (1 | SPECIES) + 
     (1 | PLOT),
-  data = analysis_data,
-  REML = FALSE
+  data = analysis_data
 )
 
 ## View summary for formal interactions.
