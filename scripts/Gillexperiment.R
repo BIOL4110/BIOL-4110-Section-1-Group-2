@@ -281,8 +281,7 @@ model_interaction_unscaled <- lmer(
     YEAR_centered * FLOWER_GROUP +
     (1 | SPECIES) + 
     (1 | PLOT),
-  data = analysis_data, 
-  
+  data = analysis_data
 )
 
 F1.a <- visreg(
