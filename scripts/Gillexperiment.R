@@ -345,7 +345,6 @@ F2E
 F3L
 F4L
 
-
 # Overall summary of analysis_data
 analysis_data |>
   summarise(
@@ -356,4 +355,3 @@ analysis_data |>
     max_year = max(YEAR, na.rm = TRUE),
     total_plants = sum(n_censuses, na.rm = TRUE)
   )
-
