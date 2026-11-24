@@ -248,115 +248,103 @@ confint(avg_late)
 
 ### Creating Figures to represent results using visreg 
 
-## Figure 1: Snowmelt vs DOFF with scaled values 
-F1 <- visreg(
-  model_interaction,
-  "scaled_snowmelt",
-  by = "FLOWER_GROUP",
-  overlay = TRUE,
-  partial = FALSE,
-  rug = FALSE,
-  gg = TRUE
-)+
-  labs(
-    x = "Snowmelt day of year (Scaled)",
-    y = "Day of first flowering (day of year)",
-    color = "Flowering Group",
-    fill = "Flowering Group"
-  )+
-  scale_color_manual(values = c("blue", "red"),
-                     labels = c("Early", "Late"))+
-  scale_fill_manual(values = scales::alpha(c("blue", "red"), 0.3),
-                    labels = c("Early", "Late"))+
-  theme_classic()
-
-## Figure 1 alternative: Snowmelt vs. DOFF with original values 
-
-## Model with non scaled values for graphing purposes 
-model_interaction_unscaled <- lmer(
-  flowering_DOY ~ snowmelt.doy * FLOWER_GROUP + 
-    spring.mean.temp.C.cb * FLOWER_GROUP + 
-    summer.mean.temp.C.cb * FLOWER_GROUP + 
-    summer.precip.mm.cb * FLOWER_GROUP + 
-    YEAR_centered * FLOWER_GROUP +
+## Creating unscaled LMMs for the purpose of the axis
+model_early_unscaled <- lmer(
+  flowering_DOY ~ snowmelt.doy + 
+    spring.mean.temp.C.cb + 
+    summer.mean.temp.C.cb + 
+    summer.precip.mm.cb + 
+    YEAR_centered +
     (1 | SPECIES) + 
     (1 | PLOT),
-  data = analysis_data
+  data = early_data
 )
 
-F1.a <- visreg(
-  model_interaction_unscaled,
-  "snowmelt.doy",
-  by = "FLOWER_GROUP",
+model_late_unscaled <- lmer(
+  flowering_DOY ~ snowmelt.doy + 
+    spring.mean.temp.C.cb + 
+    summer.mean.temp.C.cb + 
+    summer.precip.mm.cb + 
+    YEAR_centered +
+    (1 | SPECIES) + 
+    (1 | PLOT),
+  data = late_data
+)
+
+## Modeling Snowmelt for early species 
+F1E <- visreg(
+    model_early_unscaled,
+    "snowmelt.doy",
+    overlay = TRUE,
+    partial = FALSE,
+    rug = FALSE,
+    gg = TRUE,
+    line = list(col = "blue"),
+    fill = list(fill = scales::alpha("blue", 0.3))
+  ) +
+    labs(
+      x = "Snowmelt date (day of year)",
+      y = "Day of first flowering (day of year)"
+    ) +
+    theme_classic()
+
+## Modeling spring temperature for early species 
+F2E <- visreg(
+  model_early_unscaled,
+  "spring.mean.temp.C.cb",
   overlay = TRUE,
   partial = FALSE,
   rug = FALSE,
-  gg = TRUE
+  gg = TRUE,
+  line = list(col = "blue"),
+  fill = list(fill = scales::alpha("blue", 0.3))
+) +
+  labs(
+    x = "Mean spring temperature (°C)",
+    y = "Day of first flowering (day of year)"
+  ) +
+  theme_classic()
+
+## Modeling snowmelt for late species 
+F3L <- visreg(
+  model_late_unscaled,
+  "snowmelt.doy",
+  overlay = TRUE,
+  partial = FALSE,
+  rug = FALSE,
+  gg = TRUE,
+  line = list(col = "red"),
+  fill = list(fill = scales::alpha("red", 0.3))
 ) +
   labs(
     x = "Snowmelt date (day of year)",
-    y = "Day of first flowering (day of year)",
-    color = "Flowering Group",
-    fill = "Flowering Group"
-  ) +scale_color_manual(values = c("blue", "red"),
-                        labels = c("Early", "Late"))+
-  scale_fill_manual(values = scales::alpha(c("blue", "red"), 0.3),
-                    labels = c("Early", "Late"))+
+    y = "Day of first flowering (day of year)"
+  ) +
   theme_classic()
 
-## Figure 2: Spring mean temperature vs. DOFF unscaled (I think I like unscaled better)
-F2.a <- visreg(
-  model_interaction_unscaled,
-  "spring.mean.temp.C.cb",
-  by = "FLOWER_GROUP",
+## Modeling summer temperature for late species 
+F4L <- visreg(
+  model_late_unscaled,
+  "summer.mean.temp.C.cb",
   overlay = TRUE,
   partial = FALSE,
   rug = FALSE,
-  gg = TRUE
+  gg = TRUE,
+  line = list(col = "red"),
+  fill = list(fill = scales::alpha("red", 0.3))
 ) +
   labs(
-    x = "Spring mean temperature (°C)",
-    y = "Day of first flowering (day of year)",
-    color = "Flowering Group",
-    fill = "Flowering Group"
-  ) + scale_color_manual(values = c("blue", "red"),
-                         labels = c("Early", "Late"))+
-  scale_fill_manual(values = scales::alpha(c("blue", "red"), 0.3),
-                    labels = c("Early", "Late")) +
+    x = "Mean summer temperature (°C)",
+    y = "Day of first flowering (day of year)"
+  ) +
   theme_classic()
-
-## Figure 3: Year vs. DOFF (1975-2012)
-F3.a <- visreg(
-  model_interaction_unscaled,
-  "YEAR_centered",
-  by = "FLOWER_GROUP",
-  overlay = TRUE,
-  partial = FALSE,
-  rug = FALSE,
-  xtrans = function(x) x + 1975, ## getting it to show the actual years we want
-  gg = TRUE
-) +
-  labs(
-    x = "Year",
-    y = "First flowering date (day of year)",
-    color = "Flowering group",
-    fill = "Flowering group"
-  ) + scale_color_manual(values = c("blue", "red"),
-                         labels = c("Early", "Late"))+
-  scale_fill_manual(values = scales::alpha(c("blue", "red"), 0.3),
-                    labels = c("Early", "Late")) +
-  theme_classic()
-
-F3.a <- F3.a +
-  scale_x_continuous(
-    breaks = c(5, 15, 25, 35),
-    labels = c("1980", "1990", "2000", "2010")
-  )
 
 ### Viewing the graphs 
-F1.a
-F2.a
-F3.a
+F1E
+F2E
+F3L
+F4L
+
 
 # Overall summary of analysis_data
 analysis_data |>
