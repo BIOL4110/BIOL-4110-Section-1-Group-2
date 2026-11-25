@@ -32,7 +32,7 @@ flowering2 <- flowering |>
     )
   )
 
-## Calculating average flowering data for each species in each year and filtering for just 1 flower (first flower).
+## Calculating day of first flower for each species, in each plot, in each year.
 flowering_avg <- flowering2 |>
   filter(
     YEAR >= 1975,
@@ -73,7 +73,7 @@ View(analysis_data)
 
 ## Data set now working with is called "analysis_data".
 
-## Centering year to remove colinearity without changing the slopes. This keeps slopes when analyzing in days/year
+## Centering year to provide meaningful intercept rather than year 0
 analysis_data <- analysis_data |> 
   mutate(YEAR_centered = YEAR - 1975)
 
