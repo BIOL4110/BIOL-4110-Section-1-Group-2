@@ -279,7 +279,7 @@ F1E <- visreg(
     partial = FALSE,
     rug = FALSE,
     gg = TRUE,
-    line = list(col = "blue"),
+    line = list(color = "blue"),
     fill = list(fill = scales::alpha("blue", 0.3))
   ) +
     labs(
@@ -296,7 +296,7 @@ F2E <- visreg(
   partial = FALSE,
   rug = FALSE,
   gg = TRUE,
-  line = list(col = "blue"),
+  line = list(color = "blue"),
   fill = list(fill = scales::alpha("blue", 0.3))
 ) +
   labs(
@@ -313,7 +313,7 @@ F3L <- visreg(
   partial = FALSE,
   rug = FALSE,
   gg = TRUE,
-  line = list(col = "red"),
+  line = list(color = "red"),
   fill = list(fill = scales::alpha("red", 0.3))
 ) +
   labs(
@@ -330,7 +330,7 @@ F4L <- visreg(
   partial = FALSE,
   rug = FALSE,
   gg = TRUE,
-  line = list(col = "red"),
+  line = list(color = "red"),
   fill = list(fill = scales::alpha("red", 0.3))
 ) +
   labs(
