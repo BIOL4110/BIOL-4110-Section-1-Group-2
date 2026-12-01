@@ -106,6 +106,21 @@ model_allspecies <- lmer(
 
 summary(model_allspecies)
 
+## Testing for formal interaction.
+model_interaction <- lmer(
+  flowering_DOY ~ scaled_snowmelt * FLOWER_GROUP + 
+    scaled_spring_temp * FLOWER_GROUP + 
+    scaled_summer_temp * FLOWER_GROUP + 
+    scaled_summer_precip * FLOWER_GROUP + 
+    YEAR_centered * FLOWER_GROUP +
+    (1 | SPECIES) + 
+    (1 | PLOT),
+  data = analysis_data
+)
+
+## View summary for formal interactions.
+summary(model_interaction)
+
 ## Running models each group of species "early" vs. "late".
 early_data <- analysis_data |> filter(FLOWER_GROUP == "early")
 late_data <- analysis_data |> filter(FLOWER_GROUP == "late")
@@ -135,21 +150,6 @@ model_late <- lmer(
 # View summaries for each group.
 summary(model_early)
 summary(model_late)
-
-## Testing for formal interaction.
-model_interaction <- lmer(
-  flowering_DOY ~ scaled_snowmelt * FLOWER_GROUP + 
-    scaled_spring_temp * FLOWER_GROUP + 
-    scaled_summer_temp * FLOWER_GROUP + 
-    scaled_summer_precip * FLOWER_GROUP + 
-    YEAR_centered * FLOWER_GROUP +
-    (1 | SPECIES) + 
-    (1 | PLOT),
-  data = analysis_data
-)
-
-## View summary for formal interactions.
-summary(model_interaction)
 
 ### MuMIns
 
