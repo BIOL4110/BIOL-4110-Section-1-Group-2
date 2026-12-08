@@ -149,9 +149,10 @@ F4L
 ## Saving all figures into output figures folder.
 
 library(ggplot2)
+library(here)
 
 ## Creating path for figure outputs in our output folder
-output_folder <- "/Users/gillianpayne/Desktop/BIOL4110/BIOL-4110-Section1-Group2/output/figures"
+output_folder <- here::here("output", "figures")
 
 ## Saving F1E
 ggsave(filename = file.path(output_folder, "F1E_early_snowmelt.png"),
