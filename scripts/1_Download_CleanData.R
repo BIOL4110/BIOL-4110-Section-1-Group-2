@@ -7,8 +7,8 @@
 library(tidyverse)
 
 ## Loading each data set into R.
-flowering <- read.csv("data/Phen_plant_data.csv")
-climate <- read.csv("data/climatedataRMBL_1975_2022.csv")
+flowering <- read.csv("data/raw/Phen_plant_data.csv")
+climate <- read.csv("data/raw/climatedataRMBL_1975_2022.csv")
 
 head(flowering)
 
