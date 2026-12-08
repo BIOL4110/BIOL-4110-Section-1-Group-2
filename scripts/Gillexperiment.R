@@ -5,8 +5,8 @@ library(MuMIn)
 library(visreg)
 
 ## Loading each data set into R.
-flowering <- read.csv("data/Phen_plant_data.csv")
-climate <- read.csv("data/climatedataRMBL_1975_2022.csv")
+flowering <- read.csv("data/raw/Phen_plant_data.csv")
+climate <- read.csv("data/raw/climatedataRMBL_1975_2022.csv")
 
 head(flowering)
 
@@ -89,6 +89,8 @@ analysis_data <- analysis_data |>
          scaled_summer_precip = as.numeric(scale(summer.precip.mm.cb))
   )|>
   tidyr::drop_na(flowering_DOY, scaled_snowmelt, scaled_spring_temp, scaled_summer_temp, scaled_summer_precip, SPECIES, PLOT)
+
+write.csv(analysis_data, "analysis_data.csv", row.names = FALSE)
 
 ## Disclaimer: Year cannot directly compare year to other fixed variables in analysis as it has not been scaled.
 
