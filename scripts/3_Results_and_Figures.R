@@ -1,6 +1,6 @@
 ##########################
 
-### Exploring results of models and creating figures
+### Exploring results of models and creating figures displaying results 
 
 ##########################
 
