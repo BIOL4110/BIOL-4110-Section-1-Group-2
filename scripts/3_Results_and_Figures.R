@@ -15,7 +15,6 @@ summary(model_early)
 # Late-flowering species model information
 summary(model_late)
 
-
 ## Extracting 95% confidence intervals
 
 confint(model_early)
@@ -45,8 +44,6 @@ analysis_data |>
     max_year = max(YEAR, na.rm = TRUE),
     total_plants = sum(n_censuses, na.rm = TRUE)
   )
-
-
 
 ##############
 
@@ -152,4 +149,3 @@ F1E
 F2E
 F3L
 F4L
-

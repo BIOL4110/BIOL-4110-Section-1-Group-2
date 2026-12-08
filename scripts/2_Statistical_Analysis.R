@@ -25,7 +25,6 @@ model_allspecies <- lmer(
 
 summary(model_allspecies)
 
-
 ## Testing for formal interaction.
 model_interaction <- lmer(
   flowering_DOY ~ scaled_snowmelt * FLOWER_GROUP + 
