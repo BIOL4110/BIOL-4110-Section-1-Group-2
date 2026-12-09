@@ -88,7 +88,7 @@ F1E <- visreg(
 ) +
   labs(
     x = "Snowmelt date (day of year)",
-    y = "Day of first flowering (day of year)"
+    y = "Date of first flowering (day of year)"
   ) +
   theme_classic()
 
@@ -104,7 +104,7 @@ F2E <- visreg(
 ) +
   labs(
     x = "Mean spring temperature (°C)",
-    y = "Day of first flowering (day of year)"
+    y = "Date of first flowering (day of year)"
   ) +
   theme_classic()
 
@@ -120,7 +120,7 @@ F3L <- visreg(
 ) +
   labs(
     x = "Snowmelt date (day of year)",
-    y = "Day of first flowering (day of year)"
+    y = "Date of first flowering (day of year)"
   ) +
   theme_classic()
 
@@ -136,7 +136,7 @@ F4L <- visreg(
 ) +
   labs(
     x = "Mean summer temperature (°C)",
-    y = "Day of first flowering (day of year)"
+    y = "Date of first flowering (day of year)"
   ) +
   theme_classic()
 
