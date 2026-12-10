@@ -22,17 +22,11 @@ confint(model_late)
 
 ## Determining sd of unscaled variables to interpret results
 
-# Early
-sd(early_data$snowmelt.doy, na.rm = T)
-sd(early_data$spring.mean.temp.C.cb, na.rm = T)
-sd(early_data$summer.precip.mm.cb, na.rm = T)
-sd(early_data$summer.mean.temp.C.cb, na.rm = T)
+sd(analysis_data$snowmelt.doy, na.rm = T)
+sd(analysis_data$spring.mean.temp.C.cb, na.rm = T)
+sd(analysis_data$summer.precip.mm.cb, na.rm = T)
+sd(analysis_data$summer.mean.temp.C.cb, na.rm = T)
 
-# Late
-sd(late_data$snowmelt.doy, na.rm = T)
-sd(late_data$spring.mean.temp.C.cb, na.rm = T)
-sd(late_data$summer.precip.mm.cb, na.rm = T)
-sd(late_data$summer.mean.temp.C.cb, na.rm = T)
 
 ## Overall summary of analysis_data
 analysis_data |>
