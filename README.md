@@ -10,7 +10,7 @@ Flowering phenology data was collected by Dr. David W. Inouye and collaborators 
 
 Climate data at the RMBL was obtained from 1)NOAA - Crested Butte Weather Station USC00051959 and 2) data collected by Billy Barr. The dataset used in this study was created by Rebecca Prather and collaborators and is associated with the data paper “Climate data from the Rocky Mountain Biological Laboratory (1975-2022)”. It is available to download through the [Open Science Framework](https://osf.io/8ezka/files/bgxr9). Data is under a CC-By Attribution 4.0 International license.
 
-All data analysis was conducted in R using RStudio. Required packages are: tidyverse, ggplot2, MuMIn, lme4, lmerTest, visreg, patchwork, and here. Package versions used in the analysis can be found in the documents folder. 
+All data analysis was conducted in R using RStudio. Required packages are: tidyverse, ggplot2, MuMIn, lme4, lmerTest, visreg (version 3.0.0), broom.mixed, and here. Package versions used in the analysis can be found in the documents folder. 
 
 R scripts should be run in the following order: 1_Download_and_Clean_Data, 2_Statistical_Analysis, 3_Results_and_Figures.
 
