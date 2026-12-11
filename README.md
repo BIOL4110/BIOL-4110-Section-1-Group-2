@@ -1,6 +1,4 @@
 # BIOL-4110-Section-1-Group-2
-Repository for BIOL 4110 Section 1 Group 2
-
 
 This project examines the effect of climatic variables on flowering phenology at the Rocky Mountain Biological Laboratory (RMBL) in Colorado, USA, from 1975 to 2012. 
 
@@ -14,4 +12,4 @@ All data analysis was conducted in R using RStudio. Required packages are: tidyv
 
 R scripts should be run in the following order: 1_Download_and_Clean_Data, 2_Statistical_Analysis, 3_Results_and_Figures.
 
-Here is the link to our [team agreement](https://github.com/BIOL4110/BIOL-4110-Section-1-Group-2/blob/main/team_agreement.md)
+Here is the link to our [team agreement](https://github.com/BIOL4110/BIOL-4110-Section-1-Group-2/blob/main/team_agreement.md).
