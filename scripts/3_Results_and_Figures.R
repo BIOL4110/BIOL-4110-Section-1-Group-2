@@ -58,6 +58,7 @@ analysis_data |>
 ##############
 
 library(visreg)
+library(lme4)
 
 ## Creating unscaled LMMs for the purpose of the figure axis
 model_early_unscaled <- lmer(
@@ -86,13 +87,12 @@ model_late_unscaled <- lmer(
 F1E <- visreg(
   model_early_unscaled,
   "snowmelt.doy",
-  gg = TRUE,
   rug = FALSE,
-  line = list(col = "blue"),
+  line = list(color = "blue"),
   fill = list(fill = "blue", alpha = 0.3)
 ) +
   labs(
-    x = "Snowmelt date (day of year)",
+    x = "Snowmelt day of year (day of year)",
     y = "Date of first flowering (day of year)"
   ) +
   theme_classic()
@@ -101,9 +101,8 @@ F1E <- visreg(
 F2E <- visreg(
   model_early_unscaled,
   "spring.mean.temp.C.cb",
-  gg = TRUE,
   rug = FALSE,
-  line = list(col = "blue"),
+  line = list(color = "blue"),
   fill = list(fill = "blue", alpha = 0.3)
 ) +
   labs(
@@ -116,13 +115,12 @@ F2E <- visreg(
 F3L <- visreg(
   model_late_unscaled,
   "snowmelt.doy",
-  gg = TRUE,
   rug = FALSE,
-  line = list(col = "red"),
+  line = list(color = "red"),
   fill = list(fill = "red", alpha = 0.3)
 ) +
   labs(
-    x = "Snowmelt date (day of year)",
+    x = "Snowmelt day of year (day of year)",
     y = "Date of first flowering (day of year)"
   ) +
   theme_classic()
@@ -131,9 +129,8 @@ F3L <- visreg(
 F4L <- visreg(
   model_late_unscaled,
   "summer.mean.temp.C.cb",
-  gg = TRUE,
   rug = FALSE,
-  line = list(col = "red"),
+  line = list(color = "red"),
   fill = list(fill = "red", alpha = 0.3)
 ) +
   labs(
@@ -148,19 +145,6 @@ F2E
 F3L
 F4L
 
-## Combining figures based on flower group 
-
-library(patchwork)
-
-## Creating Figure 1 which combines F1E and F2E
-
-Figure1 <- (F1E + F2E) +
-  plot_annotation(tag_levels = "A")
-
-## Creating Figure 2 which combines F3L and F4L
-
-Figure2 <- (F3L + F4L) +
-  plot_annotation(tag_levels = "A")
 
 ## Saving all figures into output figures folder.
 
@@ -206,20 +190,3 @@ ggsave(filename = file.path(output_folder, "F4L_late_summertemp.png"),
        dpi = 300,
 )
 
-## Saving Figure 1
-ggsave(filename = file.path(output_folder, "Figure1_early.png"),
-       plot = Figure1,
-       width = 3400,
-       height = 1300,
-       units = "px",
-       dpi = 300,
-)
-
-## Saving Figure 2
-ggsave(filename = file.path(output_folder, "Figure2_late.png"),
-       plot = Figure2,
-       width = 3400,
-       height = 1300,
-       units = "px",
-       dpi = 300,
-)
