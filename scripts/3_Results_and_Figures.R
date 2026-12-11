@@ -20,17 +20,23 @@ summary(model_late)
 confint(model_early)
 confint(model_late)
 
-## Determining mean and sd of unscaled variables to interpret results
+## Determining mean and sd of unscaled variables to interpret results and saving results to tables folder.
 
-sd(analysis_data$snowmelt.doy, na.rm = T)
-sd(analysis_data$spring.mean.temp.C.cb, na.rm = T)
-sd(analysis_data$summer.precip.mm.cb, na.rm = T)
-sd(analysis_data$summer.mean.temp.C.cb, na.rm = T)
+unscaled_data_summary <- tibble(variable = c(
+  "snowmelt.doy",
+  "spring.mean.temp.C.cb",
+  "summer.precip.mm.cb",
+  "summer.mean.temp.C.cb"),
+  sd = c(sd(analysis_data$snowmelt.doy, na.rm = T),
+         sd(analysis_data$spring.mean.temp.C.cb, na.rm = T),
+         sd(analysis_data$summer.precip.mm.cb, na.rm = T),
+         sd(analysis_data$summer.mean.temp.C.cb, na.rm = T)),
+  mean = c(mean(analysis_data$snowmelt.doy, na.rm = T),
+           mean(analysis_data$spring.mean.temp.C.cb, na.rm = T),
+           mean(analysis_data$summer.precip.mm.cb, na.rm = T),
+           mean(analysis_data$summer.mean.temp.C.cb, na.rm = T)))
 
-mean(analysis_data$snowmelt.doy, na.rm = T)
-mean(analysis_data$spring.mean.temp.C.cb, na.rm = T)
-mean(analysis_data$summer.precip.mm.cb, na.rm = T)
-mean(analysis_data$summer.mean.temp.C.cb, na.rm = T)
+write_csv(unscaled_data_summary, here("output", "tables", "unscaled_climate_data_summary.csv"))
 
 ## Overall summary of analysis_data
 analysis_data |>

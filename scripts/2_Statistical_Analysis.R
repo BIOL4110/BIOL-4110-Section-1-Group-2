@@ -8,6 +8,7 @@ library(tidyverse)
 library(MuMIn)
 library(lme4)
 library(lmerTest)
+library(broom.mixed)
 
 ## All species model
 
@@ -23,6 +24,7 @@ model_allspecies <- lmer(
   data = analysis_data
 )
 
+## View summary for all species.
 summary(model_allspecies)
 
 ## Testing for formal interaction.
@@ -40,9 +42,11 @@ model_interaction <- lmer(
 ## View summary for formal interactions.
 summary(model_interaction)
 
-## Comparing AICc values of all species and interaction models
+## Comparing AICc values of all species and interaction models and saving results to tables folder.
 
-AICc(model_allspecies, model_interaction)
+AICc_comp <- AICc(model_allspecies, model_interaction) |> rownames_to_column(var = "model")
+
+write_csv(AICc_comp, here("output", "tables", "allspecies_vs_interaction_AICc.csv"))
 
   # interaction model has the lower AICc value, indicating support for separating by flowering group
 
@@ -78,12 +82,14 @@ ML_early <- lmer(
   REML = FALSE
 )
 
-## Run MuMIn model selection to compare all combinations of climactic predictors. 
+## Run MuMIn model selection to compare all combinations of climactic predictors and save results to table folder. 
 selection_early <- dredge(
   ML_early,
   rank = "AICc",
   fixed = "YEAR_centered"
 )
+
+write_csv(as.data.frame(selection_early), here("output", "tables", "MuMIn_selection_early.csv"))
 
 ## View model selection results.
 selection_early
@@ -118,12 +124,14 @@ ML_late <- lmer(
   REML = FALSE
 )
 
-## Run MuMIn model selection to compare all combinations of climactic predictors. 
+## Run MuMIn model selection to compare all combinations of climactic predictors and save results to tables folder. 
 selection_late <- dredge(
   ML_late,
   rank = "AICc",
   fixed = "YEAR_centered"
 )
+
+write_csv(as.data.frame(selection_late), here("output", "tables", "MuMIn_selection_late.csv"))
 
 ## View model selection results.
 selection_late
@@ -166,6 +174,11 @@ model_late <- lmer(
   data = late_data
 )
 
-# View summaries for each group.
+# View summaries for each group and saving results of each to the tables folder.
 summary(model_early)
+early_results <- tidy(model_early, effects = "fixed", conf.int = TRUE)
+write_csv(early_results, here("output", "tables", "model_early_results.csv"))
+
 summary(model_late)
+late_results <- tidy(model_late, effects = "fixed", conf.int = TRUE)
+write_csv(late_results, here("output", "tables", "model_late_results.csv"))
