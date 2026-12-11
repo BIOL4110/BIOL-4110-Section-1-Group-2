@@ -18,12 +18,10 @@ summary(model_early)
 summary(model_late)
 
 ## Extracting 95% confidence intervals
-
 confint(model_early)
 confint(model_late)
 
 ## Determining mean and sd of unscaled variables to interpret results and saving results to tables folder.
-
 unscaled_data_summary <- tibble(variable = c(
   "snowmelt.doy",
   "spring.mean.temp.C.cb",
@@ -158,10 +156,7 @@ F4L
 library(patchwork)
 
 ## Creating Figure 1 which combines F1E and F3L
-
-
 Figure1 <- (F1E + F3L) + plot_annotation(tag_levels = "A")
-
 
 ## Saving all figures into output figures folder.
 
@@ -208,7 +203,6 @@ ggsave(filename = file.path(output_folder, "F4L_late_summertemp.png"),
 )
 
 ## Saving Figure 1
-
 ggsave(filename = file.path(output_folder, "Figure1.png"),
        plot = Figure1,
        width = 3400,
