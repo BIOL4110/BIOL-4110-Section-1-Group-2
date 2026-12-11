@@ -6,13 +6,16 @@
 
 ## View summaries for models
 
-# Formal interactions model information
+# Formal interactions model information and saving results to tables folder.
 summary(model_interaction)
+summary(model_late)
+interaction_results <- tidy(model_interaction, effects = "fixed", conf.int = TRUE)
+write_csv(interaction_results, here("output", "tables", "model_interaction_results.csv"))
 
-# Early-flowering species model information
+# Early-flowering species model information (already saved to tables folder).
 summary(model_early) 
 
-# Late-flowering species model information
+# Late-flowering species model information (already saved to tables folder).
 summary(model_late)
 
 ## Extracting 95% confidence intervals
