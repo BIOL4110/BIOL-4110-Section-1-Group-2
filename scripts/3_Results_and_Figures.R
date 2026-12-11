@@ -78,9 +78,10 @@ model_late_unscaled <- lmer(
 F1E <- visreg(
   model_early_unscaled,
   "snowmelt.doy",
+  gg = TRUE,
   rug = FALSE,
-  line = list(color = "blue"),
-  fill = list(fill = scales::alpha("blue", 0.3))
+  line = list(col = "blue"),
+  fill = list(fill = "blue", alpha = 0.3)
 ) +
   labs(
     x = "Snowmelt date (day of year)",
@@ -92,9 +93,10 @@ F1E <- visreg(
 F2E <- visreg(
   model_early_unscaled,
   "spring.mean.temp.C.cb",
+  gg = TRUE,
   rug = FALSE,
-  line = list(color = "blue"),
-  fill = list(fill = scales::alpha("blue", 0.3))
+  line = list(col = "blue"),
+  fill = list(fill = "blue", alpha = 0.3)
 ) +
   labs(
     x = "Mean spring temperature (°C)",
@@ -106,9 +108,10 @@ F2E <- visreg(
 F3L <- visreg(
   model_late_unscaled,
   "snowmelt.doy",
+  gg = TRUE,
   rug = FALSE,
-  line = list(color = "red"),
-  fill = list(fill = scales::alpha("red", 0.3))
+  line = list(col = "red"),
+  fill = list(fill = "red", alpha = 0.3)
 ) +
   labs(
     x = "Snowmelt date (day of year)",
@@ -120,9 +123,10 @@ F3L <- visreg(
 F4L <- visreg(
   model_late_unscaled,
   "summer.mean.temp.C.cb",
+  gg = TRUE,
   rug = FALSE,
-  line = list(color = "red"),
-  fill = list(fill = scales::alpha("red", 0.3))
+  line = list(col = "red"),
+  fill = list(fill = "red", alpha = 0.3)
 ) +
   labs(
     x = "Mean summer temperature (°C)",
