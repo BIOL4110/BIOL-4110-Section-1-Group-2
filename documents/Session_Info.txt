@@ -17,11 +17,11 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
- [1] here_1.0.2          broom.mixed_0.2.9.7 lmerTest_3.2-1      lme4_2.1-0         
- [5] Matrix_1.7-5        MuMIn_1.48.19       lubridate_1.9.5     forcats_1.0.1      
- [9] stringr_1.6.0       dplyr_1.2.1         purrr_1.2.2         readr_2.2.0        
-[13] tidyr_1.3.2         tibble_3.3.1        ggplot2_4.0.3       tidyverse_2.0.0    
-[17] visreg_3.0.0       
+ [1] patchwork_1.3.2     here_1.0.2          broom.mixed_0.2.9.7 lmerTest_3.2-1     
+ [5] lme4_2.1-0          Matrix_1.7-5        MuMIn_1.48.19       lubridate_1.9.5    
+ [9] forcats_1.0.1       stringr_1.6.0       dplyr_1.2.1         purrr_1.2.2        
+[13] readr_2.2.0         tidyr_1.3.2         tibble_3.3.1        ggplot2_4.0.3      
+[17] tidyverse_2.0.0     visreg_3.0.0       
 
 loaded via a namespace (and not attached):
  [1] gtable_0.3.6        lattice_0.22-9      tzdb_0.5.0          numDeriv_2016.8-1.1
