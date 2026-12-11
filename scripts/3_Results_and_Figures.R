@@ -20,13 +20,17 @@ summary(model_late)
 confint(model_early)
 confint(model_late)
 
-## Determining sd of unscaled variables to interpret results
+## Determining mean and sd of unscaled variables to interpret results
 
 sd(analysis_data$snowmelt.doy, na.rm = T)
 sd(analysis_data$spring.mean.temp.C.cb, na.rm = T)
 sd(analysis_data$summer.precip.mm.cb, na.rm = T)
 sd(analysis_data$summer.mean.temp.C.cb, na.rm = T)
 
+mean(analysis_data$snowmelt.doy, na.rm = T)
+mean(analysis_data$spring.mean.temp.C.cb, na.rm = T)
+mean(analysis_data$summer.precip.mm.cb, na.rm = T)
+mean(analysis_data$summer.mean.temp.C.cb, na.rm = T)
 
 ## Overall summary of analysis_data
 analysis_data |>
@@ -74,9 +78,7 @@ model_late_unscaled <- lmer(
 F1E <- visreg(
   model_early_unscaled,
   "snowmelt.doy",
-  partial = FALSE,
   rug = FALSE,
-  gg = TRUE,
   line = list(color = "blue"),
   fill = list(fill = scales::alpha("blue", 0.3))
 ) +
@@ -90,9 +92,7 @@ F1E <- visreg(
 F2E <- visreg(
   model_early_unscaled,
   "spring.mean.temp.C.cb",
-  partial = FALSE,
   rug = FALSE,
-  gg = TRUE,
   line = list(color = "blue"),
   fill = list(fill = scales::alpha("blue", 0.3))
 ) +
@@ -106,9 +106,7 @@ F2E <- visreg(
 F3L <- visreg(
   model_late_unscaled,
   "snowmelt.doy",
-  partial = FALSE,
   rug = FALSE,
-  gg = TRUE,
   line = list(color = "red"),
   fill = list(fill = scales::alpha("red", 0.3))
 ) +
@@ -122,9 +120,7 @@ F3L <- visreg(
 F4L <- visreg(
   model_late_unscaled,
   "summer.mean.temp.C.cb",
-  partial = FALSE,
   rug = FALSE,
-  gg = TRUE,
   line = list(color = "red"),
   fill = list(fill = scales::alpha("red", 0.3))
 ) +
