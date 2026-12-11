@@ -95,6 +95,10 @@ F1E <- visreg(
     x = "Snowmelt day of year (day of year)",
     y = "Date of first flowering (day of year)"
   ) +
+  scale_y_continuous(
+    limits = c(120, 250),
+    breaks = seq(120, 250, by = 20)
+  ) +
   theme_classic()
 
 ## Modeling spring temperature for early species 
@@ -123,6 +127,10 @@ F3L <- visreg(
     x = "Snowmelt day of year (day of year)",
     y = "Date of first flowering (day of year)"
   ) +
+  scale_y_continuous(
+    limits = c(120, 250),
+    breaks = seq(120, 250, by = 20)
+  ) +
   theme_classic()
 
 ## Modeling summer temperature for late species 
@@ -144,6 +152,15 @@ F1E
 F2E
 F3L
 F4L
+
+## Combining figures based on flower group 
+
+library(patchwork)
+
+## Creating Figure 1 which combines F1E and F3L
+
+
+Figure1 <- (F1E + F3L) + plot_annotation(tag_levels = "A")
 
 
 ## Saving all figures into output figures folder.
@@ -190,3 +207,12 @@ ggsave(filename = file.path(output_folder, "F4L_late_summertemp.png"),
        dpi = 300,
 )
 
+## Saving Figure 1
+
+ggsave(filename = file.path(output_folder, "Figure1.png"),
+       plot = Figure1,
+       width = 3400,
+       height = 1450,
+       units = "px",
+       dpi = 300,
+)
