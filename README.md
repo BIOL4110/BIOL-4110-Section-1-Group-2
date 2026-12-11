@@ -1,5 +1,7 @@
 # BIOL-4110-Section-1-Group-2
 
+Names of group members: Joe Lazarou, Madeleine McCormick, Gillian Payne, Maija Ranta, Jennifer Wilkins
+
 This project examines the effect of climatic variables on flowering phenology at the Rocky Mountain Biological Laboratory (RMBL) in Colorado, USA, from 1975 to 2012. 
 
 To address a research gap in the effect of climatic variables on the phenology of subalpine flowering plants at the RMBL, and on the phenology of late-flowering species in general, we examined which climatic variables were the strongest predictors of date of first flowering (DOFF) for early-flowering (EF) and late-flowering (LF) species. We analyzed 20 subalpine plant species, includeing 10 EF and 10 LF species. Linear mixed-effects models were used to examine relationships between DOFF and snowmelt day of year, mean spring temperature, mean summer temperature, and total summer precipitation. Our results reveal the importance of the examined climatic variables in shaping flowering phenology and the differences in climatic responses between flowering groups.
