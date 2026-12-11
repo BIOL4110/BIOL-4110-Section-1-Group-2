@@ -8,7 +8,6 @@
 
 # Formal interactions model information and saving results to tables folder.
 summary(model_interaction)
-summary(model_late)
 interaction_results <- tidy(model_interaction, effects = "fixed", conf.int = TRUE)
 write_csv(interaction_results, here("output", "tables", "model_interaction_results.csv"))
 
