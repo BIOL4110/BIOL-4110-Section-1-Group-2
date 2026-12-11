@@ -44,12 +44,11 @@ model_interaction <- lmer(
 summary(model_interaction)
 
 ## Comparing AICc values of all species and interaction models and saving results to tables folder.
-
 AICc_comp <- AICc(model_allspecies, model_interaction) |> rownames_to_column(var = "model")
 
 write_csv(AICc_comp, here("output", "tables", "allspecies_vs_interaction_AICc.csv"))
 
-  # interaction model has the lower AICc value, indicating support for separating by flowering group
+# interaction model has the lower AICc value, indicating support for separating by flowering group
 
 ###########
 
@@ -175,7 +174,7 @@ model_late <- lmer(
   data = late_data
 )
 
-# View summaries for each group and saving results of each to the tables folder.
+# View summaries for each group and saving results of each to the tables folder
 summary(model_early)
 early_results <- tidy(model_early, effects = "fixed", conf.int = TRUE)
 write_csv(early_results, here("output", "tables", "model_early_results.csv"))
