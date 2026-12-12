@@ -14,6 +14,6 @@ All data analysis was conducted in R using RStudio. Required packages are: tidyv
 
 R scripts should be run in the following order: 1_Download_and_Clean_Data, 2_Statistical_Analysis, 3_Results_and_Figures.
 
-Our final report can be found [here](https://github.com/BIOL4110/BIOL-4110-Section-1-Group-2/blob/main/documents/BIOL%204110%20Group%20Project%20-%20Final%20Report.pdf)
+Our final report can be found [here](https://github.com/BIOL4110/BIOL-4110-Section-1-Group-2/blob/main/documents/BIOL%204110%20Group%20Project%20-%20Final%20Report.pdf).
 
 Here is the link to our [team agreement](https://github.com/BIOL4110/BIOL-4110-Section-1-Group-2/blob/main/team_agreement.md).
